@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KS Enter 10 - Official Website & Entertainment Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ff0000;
+            --primary-hover: #cc0000;
+            --bg-dark: #0a0a0a;
+            --card-bg: #141414;
+            --card-border: #262626;
+            --text-main: #ffffff;
+            --text-muted: #a3a3a3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Section */
+        header {
+            background-color: rgba(20, 20, 20, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: var(--text-main);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* Active link highlight */
+        nav ul li a.active, nav ul li a:hover {
+            color: #ffffff;
+            background-color: var(--primary);
+        }
+
+        /* Tab Content Control (অপ্রয়োজনীয় পেজগুলোকে হাইড রাখবে) */
+        .page-tab {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page-tab.active-tab {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 120px 20px 100px;
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(10, 10, 10, 0.95)), 
+                        url('https://lh3.googleusercontent.com/d/10B9U4-QO-4Yx6dE_vM3m-N8eF6Q7E_vB') center/cover no-repeat;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #e0e0e0;
+            max-width: 650px;
+            margin: 0 auto 30px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 14px 32px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.5);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.7);
+        }
+
+        /* Container & Section Titles */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 28px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Video Cards Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 0, 0, 0.4);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            background-color: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Actor & Actress Section Styles */
+        .cast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .cast-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .cast-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .cast-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .cast-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .cast-role {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* About Us Section */
+        .about-section {
+            background: linear-gradient(145deg, #141414 0%, #1a1a1a 100%);
+            border: 1px solid var(--card-border);
+            padding: 40px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .about-image {
+            flex: 0 0 200px;
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 14px;
+            color: #d1d1d1;
+            font-size: 16px;
+        }
+
+        .about-text p strong {
+            color: var(--primary);
+        }
+
+        .about-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: #0d0d0d;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: auto;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        footer a {
+            color: var(--text-muted);
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 5%;
+            }
+
+            nav ul {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 80px 15px 60px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .about-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px;
+            }
+
+            .about-image {
+                flex: 0 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <a onclick="showTab('home')" class="logo"><i class="fa-solid fa-play-circle"></i> KS <span>ENTER 10</span></a>
+        <nav>
+            <ul>
+                <li><a onclick="showTab('home')" id="nav-home" class="nav-btn active">Home</a></li>
+                <li><a onclick="showTab('videos')" id="nav-videos" class="nav-btn">Videos</a></li>
+                <li><a onclick="showTab('artists')" id="nav-artists" class="nav-btn">Actor & Actress</a></li>
+                <li><a onclick="showTab('about')" id="nav-about" class="nav-btn">About Us</a></li>
+                <li><a href="#contact" class="nav-btn">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main>
+
+        <!-- Home Page Tab (Hero + Latest Videos) -->
+        <div id="tab-home" class="page-tab active-tab">
+            <section class="hero">
+                <h1>Welcome to KS Enter 10</h1>
+                <p>Your ultimate destination for quality entertainment, original content, and engaging videos.</p>
+                <a href="https://www.youtube.com/@ksenter10" target="_blank" class="btn"><i class="fa-brands fa-youtube"></i> Subscribe on YouTube</a>
+            </section>
+
+            <div class="container">
+                <h2 class="section-title">Featured Videos</h2>
+                <div class="grid">
+                    <div class="card">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/l11xYmgD9zA" allowfullscreen></iframe>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">বাচ্চা কপালে সুখ নাই</h3>
+                            <p class="card-desc">Official content produced and created by KS Enter 10 team.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/mfy1OM4zPRE" allowfullscreen></iframe>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">বউয়ের পেটে টিউমার</h3>
+                            <p class="card-desc">Behind the scenes and special entertainment original videos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Videos Page Tab -->
+        <div id="tab-videos" class="page-tab">
+            <div class="container">
+                <h2 class="section-title">All Videos & Content</h2>
+                <div class="grid">
+                    <div class="card">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/l11xYmgD9zA" allowfullscreen></iframe>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">বাচ্চা কপালে সুখ নাই</h3>
+                            <p class="card-desc">Official content produced and created by KS Enter 10 team.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/mfy1OM4zPRE" allowfullscreen></iframe>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">বউয়ের পেটে টিউমার</h3>
+                            <p class="card-desc">Behind the scenes and special entertainment original videos.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/T9N9VZ8iLqg" allowfullscreen></iframe>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">চাচাতো বোনের অত্যাচার</h3>
+                            <p class="card-desc">High quality production content brought to you by KS Enter 10.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actor & Actress Page Tab -->
+        <div id="tab-artists" class="page-tab">
+            <div class="container">
+                <h2 class="section-title">Actor & Actress</h2>
+                <div class="cast-grid">
+                    <div class="cast-card">
+                        <img src="https://via.placeholder.com/150" alt="Actor 1">
+                        <h3 class="cast-name">অভিনেতার নাম</h3>
+                        <p class="cast-role">Lead Actor</p>
+                    </div>
+                    <div class="cast-card">
+                        <img src="https://via.placeholder.com/150" alt="Actress 1">
+                        <h3 class="cast-name">অভিনেত্রীর নাম</h3>
+                        <p class="cast-role">Lead Actress</p>
+                    </div>
+                    <div class="cast-card">
+                        <img src="https://via.placeholder.com/150" alt="Actor 2">
+                        <h3 class="cast-name">অভিনেতার নাম</h3>
+                        <p class="cast-role">Supporting Actor</p>
+                    </div>
+                    <div class="cast-card">
+                        <img src="https://via.placeholder.com/150" alt="Actress 2">
+                        <h3 class="cast-name">অভিনেত্রীর নাম</h3>
+                        <p class="cast-role">Child Artist / Supporting</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Us Page Tab -->
+        <div id="tab-about" class="page-tab">
+            <div class="container">
+                <h2 class="section-title">About KS Enter 10</h2>
+                <div class="about-section">
+                    <div class="about-image">
+                        <img src="https://scontent.fdac175-1.fna.fbcdn.net/v/t39.30808-6/608902927_4281879195433884_7161990554725194440_n.jpg?stp=dst-jpg_tt6&cstp=mx1307x1321&ctp=s1307x1321&_nc_cat=108&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=tVgZioJ2hAgQ7kNvwFpcSy-&_nc_oc=Adr5_aXHOYQrLfqD_fqCU05WfWngCYPgOTs-5g1hsvtyrDpmt-YgA-SgmUoUol2IXSs&_nc_zt=23&_nc_ht=scontent.fdac175-1.fna&_nc_gid=rwZRRAUqvO3PauZG1dPFLQ&_nc_ss=7b2a8&oh=00_AQLikLx_lBr_HW1yiTmozVePB355bXIWHln9iHLFv_xGCg&oe=6AA84D60" alt="KS Enter 10 Owner">
+                    </div>
+                    <div class="about-text">
+                        <p>Welcome to <strong>KS Enter 10</strong>, the official website for our entertainment channel and content brand. We are dedicated to delivering high-quality, original, and engaging visual content to viewers around the globe.</p>
+                        <p>আমাদের টিম নিষ্ঠার সাথে প্রতিটি ভিডিও স্ক্রিপ্টরাইটিং, ভিডিও প্রোডাকশন এবং ভিডিও এডিটিং নিয়ে কাজ করে যাতে আমরা আন্তর্জাতিক মানের কন্টেন্ট তৈরি করতে পারি। আমাদের মূল লক্ষ্য হলো আপনাদেরকে সেরা বিনোদনের অভিজ্ঞতা দেওয়া।</p>
+                        <p>KS Enter 10 এর সকল ভিডিও কন্টেন্ট আইনসম্মতভাবে আমাদের টিমের মালিকানাধীন এবং পরিচালিত। আমাদের সাথে থাকার জন্য ধন্যবাদ!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Contact & Footer Section -->
+    <footer id="contact">
+        <p>&copy; 2026 KS Enter 10. All Rights Reserved.</p>
+        <p style="margin-top: 10px;">
+            <a href="#">Privacy Policy</a> | 
+            <a href="#">Terms of Service</a> | 
+            <a href="mailto:contact@ksenter10.com"><i class="fa-regular fa-envelope"></i> contact@ksenter10.com</a>
+        </p>
+    </footer>
+
+    <!-- JavaScript to Handle Separate Tabs -->
+    <script>
+        function showTab(tabName) {
+            // ১. সব পেজ/ট্যাব হাইড করা
+            const tabs = document.querySelectorAll('.page-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active-tab');
+            });
+
+            // ২. সব মেনু বাটনের একটিভ কালার তুলে নেওয়া
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // ৩. নির্দিষ্ট যে বাটনে ক্লিক করা হয়েছে সেটি অন করা
+            const selectedTab = document.getElementById('tab-' + tabName);
+            if (selectedTab) {
+                selectedTab.classList.add('active-tab');
+            }
+
+            const activeNavBtn = document.getElementById('nav-' + tabName);
+            if (activeNavBtn) {
+                activeNavBtn.classList.add('active');
+            }
+
+            // ৪. প্রতিবার পেজ পরিবর্তনের পর স্ক্রল করে ওপরে আসা
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
